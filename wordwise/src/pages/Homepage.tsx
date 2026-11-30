@@ -14,8 +14,9 @@ function Homepage() {
                     <p className='p1'>A LITTLE ENGLISH EVERYDAY</p>
                     <h1 className='h1'>Small steps.<br/>Brighter possibilities.</h1>
                     <p className='p2'>
-                        Build your English, one feel-good moment at time. Play, discover new words, and see <br />
-                        your confident grow in a learning space that moves at your pace.
+                        Build your English, one feel-good moment at a time. Play,
+                        discover new words, and see your confidence grow in a
+                        learning space that moves at your pace.
                     </p>
                     <button type='button' className='btn1'>Start your learning journey</button>
                     <a href='/dictionary' className='a1'>Explore words</a>
