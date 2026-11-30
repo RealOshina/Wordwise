@@ -9,6 +9,7 @@ import Login from './pages/Login';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Signup from './pages/Signup';
+import Terms from './pages/Terms';
 
 function App() {
     return (
@@ -24,6 +25,7 @@ function App() {
                     <Route path='/signup' element={<Signup />} />
                     <Route path='/progress' element={<Progress />} />
                     <Route path='/settings' element={<Settings />} />
+                    <Route path='/terms' element={<Terms />} />
                 </Routes>
             </BrowserRouter>
         </div>

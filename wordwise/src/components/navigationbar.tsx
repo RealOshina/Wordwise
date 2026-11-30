@@ -2,14 +2,33 @@ import '../styles/navigationbar.css';
 
 function NavigationBar() {
     return (
-        <nav className="navigationBar">
+        <nav className="navigationBar" aria-label="Main navigation">
             <a href='/' className='wordwiseLabel'>Wordwise</a>
-            
+
             <ul className="navigationList">
-                <li><a href='/dashboard' className='navigationLink'>Dashboard</a></li>
-                <li><a href='/dictionary' className='navigationLink'>Dicionary</a></li>
-                <li><a href='/gamemenu' className='navigationLink'>Game</a></li>
-                <li><a href='/login' className='getStarted'>Get Started</a></li>
+                <li>
+                    <a href='/dashboard' className='navigationLink'>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href='/dictionary' className='navigationLink'>
+                        Dictionary
+                    </a>
+                </li>
+
+                <li>
+                    <a href='/gamemenu' className='navigationLink'>
+                        Games
+                    </a>
+                </li>
+
+                <li>
+                    <a href='/login' className='getStarted'>
+                        Get Started
+                    </a>
+                </li>
             </ul>
         </nav>
     );

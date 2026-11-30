@@ -1,8 +1,10 @@
 import pictureA from '../assets/pictureA.jpg';
+import pictureB from '../assets/pictureB.jpg';
 
 import '../styles/homepage.css'
 
-import NavigationBar from "../components/navigationbar";
+import NavigationBar from '../components/navigationbar';
+import Footer from '../components/footer'
 
 function Homepage() {
     return (
@@ -71,6 +73,116 @@ function Homepage() {
                     <a href='/progress' className='a2'>Explore</a>
                 </div>
             </div>
+
+            <div className='thirdBox'>
+                <h1 className='p12'>"</h1>
+                <h1 className='h2'>
+                    Star curious. There's always<br /> 
+                    something new to discover
+                </h1>
+                <p className='p13'>A LITTLE REMAINDER FROM WORDWISE</p>
+            </div>
+
+        <div className='fourthBox'>
+            <p className='p14'>THE PEOPLE BEHIND WORDWISE</p>
+
+            <h1 className='h2'>Made with care. Built around you.</h1>
+
+            <div className='fourthContent'>
+                <div className='fourthLeft'>
+                    <img src={pictureB} alt='People learning together' className='pic2'/>
+
+                    <p className='p15'>Different perspectives. One shared love of learning.</p>
+                </div>
+
+                <div className='fourthRight'>
+                    <h2 className='h4'>Good learning starts with good people.</h2>
+
+                    <p className='p16'>
+                        Meet the minds that bring a little delight to your day,
+                        combining thoughtful teaching with friendly design.
+                    </p>
+
+                    <div className='fourthRow'>
+                        <h3>Learning & curriculum</h3>
+                        <p>Clear lessons. Useful language. Real-life confidence.</p>
+                    </div>
+
+                    <div className='fourthRow'>
+                        <h3>Product & design</h3>
+                        <p>A welcoming space that makes learning feel simple.</p>
+                    </div>
+
+                    <div className='fourthRow'>
+                        <h3>Engineering</h3>
+                        <p>The thoughtful details that keep your journey moving.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div className='fifthBox'>
+            <p className='p17'>LEARNER FEEDBACK</p>
+
+            <div className='fifthHeading'>
+                <h1 className='h2'>Little wins. Real possibilities.</h1>
+                <p className='p18'>SAMPLE STORIES FOR PREVIEW</p>
+            </div>
+
+            <div className='feedbackCards'>
+                <div className='feedback1'>
+                    <p className='p19'>“</p>
+                    <p className='p20'>
+                        "I used to forget new words as soon
+                        as I learned them. Now I have a little
+                        routine I actually look forward to."
+                    </p>
+                    <h3 className='h5'>Finding the right words</h3>
+                    <p className='p21'>Nong Mix</p>
+                </div>
+
+                <div className='feedback2'>
+                    <p className='p19'>“</p>
+                    <p className='p20'>
+                        "The small lessons fit into my day.
+                        A few minutes of practice feels
+                        a lot better than putting it off."
+                    </p>
+                    <h3 className='h5'>Making a habit stick</h3>
+                    <p className='p21'>Nong Keen</p>
+                </div>
+
+                <div className='feedback3'>
+                    <p className='p19'>“</p>
+                    <p className='p20'>
+                        "Seeing my progress reminds me
+                        that I'm moving forward, even when
+                        I'm only taking small steps."
+                    </p>
+                    <h3 className='h5'>Growing in confidence</h3>
+                    <p className='p21'>Nong Sumparott</p>
+                </div>
+            </div>
+        </div>
+
+        <div className='sixthBox'>
+            <div>
+                <h1 className='h6'>
+                    Your next chapter starts<br />
+                    with one little step.
+                </h1>
+
+                <p className='p22'>
+                    Make a little room for English. We'll meet you where you are.
+                </p>
+            </div>
+
+            <a href='/dictionary' className='a3'>
+                Get started with WordWise →
+            </a>
+        </div>
+
+        <Footer />
 
             {/*
             <a href='/'>Homepage</a>|

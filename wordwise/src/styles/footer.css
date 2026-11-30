@@ -1,0 +1,258 @@
+
+/* =========================
+   FOOTER
+========================= */
+
+.footerBox {
+    width: 100%;
+    background-color: #F8F8F4;
+
+    padding: 45px clamp(20px, 4vw, 60px) 20px;
+
+    border-top: 1px solid #E8E5EC;
+}
+
+.footerTop {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+
+    max-width: 1400px;
+    margin: 0 auto;
+
+    gap: 40px;
+}
+
+/* =========================
+   FOOTER BRAND
+========================= */
+
+.footerBrand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footerLogo {
+    color: #29272F;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footerLogo:hover {
+    color: #7550B4;
+}
+
+.footerDescription {
+    color: #73717D;
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+.footerSlogan {
+    color: #8A8792;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+/* =========================
+   FOOTER COLUMNS
+========================= */
+
+.footerColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.footerColumn h3 {
+    color: #29272F;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.footerColumn a {
+    color: #73717D;
+    font-size: 11px;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footerColumn a:hover {
+    color: #7550B4;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.footerContact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1400px;
+    margin: 35px auto 25px;
+
+    padding: 18px 0;
+
+    border-top: 1px solid #E8E5EC;
+}
+
+.footerContact p {
+    color: #73717D;
+    font-size: 12px;
+    margin: 0;
+}
+
+.footerContact a {
+    color: #7550B4;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footerContact a:hover {
+    color: #62419D;
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footerBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1400px;
+    margin: 0 auto;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #E8E5EC;
+}
+
+.footerBottom p {
+    color: #8A8792;
+    font-size: 10px;
+    margin: 0;
+}
+
+.footerLegal {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.footerLegal a {
+    color: #8A8792;
+    font-size: 10px;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footerLegal a:hover {
+    color: #7550B4;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .footerTop {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .footerBrand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .footerBox {
+        padding: 35px 20px 20px;
+    }
+
+    .footerTop {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 25px;
+    }
+
+    .footerBrand {
+        grid-column: 1 / -1;
+    }
+
+    .footerColumn {
+        gap: 14px;
+    }
+
+    .footerColumn h3 {
+        font-size: 13px;
+    }
+
+    .footerColumn a {
+        font-size: 12px;
+    }
+
+    .footerContact {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .footerBottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+    .footerLegal {
+        gap: 20px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+
+    .footerBox {
+        padding: 30px 15px 18px;
+    }
+
+    .footerTop {
+        gap: 30px 18px;
+    }
+
+    .footerLogo {
+        font-size: 24px;
+    }
+
+    .footerLegal {
+        gap: 15px;
+    }
+}

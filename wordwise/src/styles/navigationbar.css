@@ -1,63 +1,261 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
 
-nav {
-    background-color: white;
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
 }
+
+nav {
+    background-color: rgba(248, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navigationBar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 18px clamp(20px, 4vw, 56px);
+
+    margin-bottom: 56px;
+
+    background-color: rgba(248, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: padding 0.2s ease;
+}
+
+/* =========================
+   WORDWISE LOGO
+========================= */
+
+.wordwiseLabel {
+    color: #29272F;
+
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.wordwiseLabel:hover {
+    color: #7550B4;
+}
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
 
 .navigationList {
     display: flex;
+    align-items: center;
+
+    gap: clamp(16px, 2.5vw, 30px);
+
     margin: 0;
     padding: 0;
-    gap: 25px;
 }
 
-li {
+.navigationList li {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-h1 {
-    color: black;
-}
-
-.navigationBar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    /*border-bottom: 0.5px solid black;*/
-    padding: 26px 56px;
-    /*margin-left: 24px;
-    margin-right: 24px;*/
-    margin-bottom: 56px;
-}
-
-.wordwiseLabel {
-    font-size: 32px;
-    font-weight: 900;
-    color: black;
-}
-
 .navigationLink {
-    color: black;
+    position: relative;
+
+    color: #494650;
+    font-size: 14px;
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
 }
 
-.getStarted {
-    color: white;
-    background-color: black;
-    box-sizing: border-box;
-    border-radius: 16px;
-    padding: 10px;
-    padding-left: 12px;
-    padding-right: 12px;
-    margin-left: 12px;
+/* Underline animation */
+
+.navigationLink::after {
+    content: '';
+
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #7550B4;
+    border-radius: 2px;
+
+    transition: width 0.2s ease;
 }
 
 .navigationLink:hover {
-    font-style: italic;
+    color: #7550B4;
 }
 
-.navigationLink:active {
-    font-weight: 700;
-    font-style: italic;
+.navigationLink:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   GET STARTED BUTTON
+========================= */
+
+.getStarted {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background-color: #7550B4;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    padding: 11px 18px;
+    margin-left: 4px;
+
+    border-radius: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.getStarted:hover {
+    background-color: #62419D;
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(117, 80, 180, 0.18);
+}
+
+.getStarted:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .navigationBar {
+        padding: 18px 25px;
+        margin-bottom: 40px;
+    }
+
+    .wordwiseLabel {
+        font-size: 25px;
+    }
+
+    .navigationList {
+        gap: 18px;
+    }
+
+    .navigationLink {
+        font-size: 13px;
+    }
+
+    .getStarted {
+        padding: 10px 14px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .navigationBar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        padding: 16px 20px;
+        gap: 15px;
+
+        margin-bottom: 30px;
+    }
+
+    .wordwiseLabel {
+        font-size: 24px;
+    }
+
+    .navigationList {
+        width: 100%;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .navigationLink {
+        font-size: 12px;
+    }
+
+    .getStarted {
+        font-size: 12px;
+        padding: 9px 12px;
+        margin-left: 0;
+        border-radius: 10px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+
+    .navigationBar {
+        padding: 14px 15px;
+    }
+
+    .wordwiseLabel {
+        font-size: 22px;
+    }
+
+    .navigationList {
+        gap: 8px;
+    }
+
+    .navigationLink {
+        font-size: 11px;
+    }
+
+    .getStarted {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
 }
