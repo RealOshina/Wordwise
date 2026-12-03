@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import { auth, db } from "../firebase.tsx";
+
 import "../styles/signup.css";
 
 function Signup() {
