@@ -1,56 +1,192 @@
-import { useState } from 'react';
 
-import '../styles/login.css';
+import { useState } from "react";
+import "../styles/login.css";
 
 function Login() {
     const [formData, setFormData] = useState({
-        studentCode: '',
-        username: '',
-        password: '',
-        grade: '',
+        studentNumber: "",
+        username: "",
+        password: "",
     });
 
-    function handleChange(e:any) {
+    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]:value }));
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value,
+        }));
     }
 
-    function handleSubmit(e:any) {
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        //console.log(formData);
+
+        console.log(formData);
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor='studentCode'>Student Code</label> <br/>
-                <input id='studentCode' name='studentCode' type='number' value={formData.studentCode} onChange={handleChange} required/>
+        <main className="loginPage">
 
-                <br/>
+            {/* LEFT SIDEBAR */}
+            <section className="sideBar">
 
-                <label htmlFor='username'>Username</label> <br/>
-                <input id='username' name='username' type='text' value={formData.username} onChange={handleChange} required/>
+                <div className="brand">
+                    <span>WordWise</span>
+                </div>
 
-                <br/>
+                <div className="sideContent">
 
-                <label htmlFor='password'>Password</label> <br/>
-                <input id='password' name='password' type='password' value={formData.password} onChange={handleChange} required/>
+                    <div className="intro">
+                        <p className="welcomeText">
+                            WELCOME TO WORDWISE
+                        </p>
 
-                <br/>
+                        <h1>
+                            A world of words.
+                            <br />
+                            A little closer.
+                        </h1>
 
-                <label htmlFor='grade'>Grade</label> <br/>
-                <select id='grade' name='grade' value={formData.grade} onChange={handleChange} required>
-                    <option value='Gr.1-3'>Grade 1-3</option>
-                    <option value='Gr.4-6'>Grade 4-6</option>
-                    <option value='Gr.7-9'>Grade 7-9</option>
-                    <option value='Gr.10-12'>Grade 10-12</option>
-                </select>
+                        <p className="introDescription">
+                            Discover new words, explore stories,
+                            and make every learning moment count.
+                        </p>
+                    </div>
 
-                <br/>
+                    {/* FOUR INFORMATION BOXES */}
+                    <div className="infoBoxes">
 
-                <input type='submit' value='Login'/>
-            </form>
-        </div>
+                        <div className="infoBox wordBox">
+                            <span className="boxLabel">WORD OF THE DAY</span>
+                            <h3>Curious</h3>
+                            <p>Adjective · eager to learn or know.</p>
+                            <small>
+                                Stay curious. There's always more to discover.
+                            </small>
+                        </div>
+
+                        <div className="infoBox progressBox">
+                            <span className="boxLabel">YOUR JOURNEY</span>
+                            <h3>Little steps, big progress.</h3>
+                            <p>
+                                Every word you learn brings you closer to your goals.
+                            </p>
+                        </div>
+
+                        <div className="infoBox storyBox">
+                            <span className="boxLabel">STORY TIME</span>
+                            <h3>A new adventure awaits.</h3>
+                            <p>
+                                Explore stories and discover vocabulary in context.
+                            </p>
+                        </div>
+
+                        <div className="infoBox gameBox">
+                            <span className="boxLabel">LEARNING BREAK</span>
+                            <h3>Ready to play?</h3>
+                            <p>
+                                Challenge yourself with fun vocabulary games.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <footer className="sideFooter">
+                    YOUR PACE. YOUR RHYTHM. YOUR WORDS.
+                </footer>
+
+            </section>
+
+            {/* RIGHT LOGIN SECTION */}
+            <section className="loginSection">
+
+                <div className="loginHeader">
+                    <p>New to WordWise?</p>
+                    <a href="/signup">Create an account</a>
+                </div>
+
+                <div className="loginContent">
+
+                    <div className="loginHeading">
+                        <p className="loginEyebrow">
+                            WELCOME BACK
+                        </p>
+
+                        <h2>Let's get learning.</h2>
+
+                        <p>
+                            Enter your student information to continue.
+                        </p>
+                    </div>
+
+                    <form
+                        className="loginForm"
+                        onSubmit={handleSubmit}
+                    >
+
+                        {/* STUDENT NUMBER */}
+                        <div className="formGroup">
+                            <label htmlFor="studentNumber">
+                                Student Number
+                            </label>
+
+                            <input
+                                id="studentNumber"
+                                name="studentNumber"
+                                type="text"
+                                placeholder="Enter your student number"
+                                value={formData.studentNumber}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        {/* USERNAME */}
+                        <div className="formGroup">
+                            <label htmlFor="username">
+                                Username
+                            </label>
+
+                            <input
+                                id="username"
+                                name="username"
+                                type="text"
+                                placeholder="Enter your username"
+                                value={formData.username}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        {/* PASSWORD */}
+                        <div className="formGroup">
+                            <label htmlFor="password">
+                                Password
+                            </label>
+
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Enter your password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <button type="submit" className="loginButton">
+                            Log in
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
     );
 }
 
