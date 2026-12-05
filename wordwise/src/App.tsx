@@ -1,4 +1,4 @@
-import { Routes, Route, BrowserRouter } from "react-router";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard";
 import Dictionary from "./pages/Dictionary";

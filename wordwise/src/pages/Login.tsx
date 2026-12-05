@@ -1,13 +1,18 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Login as findAccount } from "../auth";
+
 import "../styles/login.css";
 
 function Login() {
     const [formData, setFormData] = useState({
-        studentNumber: "",
+        studentId: "",
         username: "",
         password: "",
     });
+
+    const navigate = useNavigate();
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         const { name, value } = e.target;
@@ -18,10 +23,21 @@ function Login() {
         }));
     }
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        console.log(formData);
+        const result = await findAccount(
+            formData.studentId,
+            formData.username,
+            formData.password
+        );
+
+        if (result.success) {
+            console.log(result.user);
+            navigate("/dashboard");
+        } else {
+            alert(result.message);
+        }
     }
 
     return (
@@ -58,8 +74,8 @@ function Login() {
 
                         <div className="infoBox wordBox">
                             <span className="boxLabel">WORD OF THE DAY</span>
-                            <h3>Curious</h3>
-                            <p>Adjective · eager to learn or know.</p>
+                            <h3>Keen</h3>
+                            <p>Adjective · very interested or wanting something.</p>
                             <small>
                                 Stay curious. There's always more to discover.
                             </small>
@@ -93,7 +109,7 @@ function Login() {
                 </div>
 
                 <footer className="sideFooter">
-                    YOUR PACE. YOUR RHYTHM. YOUR WORDS.
+                    DOOM. BOOM. ZOOM.
                 </footer>
 
             </section>
@@ -127,16 +143,16 @@ function Login() {
 
                         {/* STUDENT NUMBER */}
                         <div className="formGroup">
-                            <label htmlFor="studentNumber">
-                                Student Number
+                            <label htmlFor="studentId">
+                                Student ID
                             </label>
 
                             <input
-                                id="studentNumber"
-                                name="studentNumber"
+                                id="studentId"
+                                name="studentId"
                                 type="text"
-                                placeholder="Enter your student number"
-                                value={formData.studentNumber}
+                                placeholder="Enter your student ID"
+                                value={formData.studentId}
                                 onChange={handleChange}
                                 required
                             />
